@@ -124,7 +124,13 @@ def test_reports(tmp_path):
     md = report.to_markdown(RESULT, "sample")
     assert "tcp.flags.syn==1" in md and "T1071.004" in md
     html = report.to_html(RESULT, PACKETS, "<b>x</b>")
-    assert "data:image/png;base64," in html and "<b>x</b>" not in html
+    assert "<b>x</b>" not in html and "&lt;b&gt;x&lt;/b&gt;" in html
+    try:
+        import matplotlib.pyplot  # noqa: F401
+    except ImportError:          # e.g. NumPy blocked by Windows Application Control: charts are skipped, report still works
+        assert "data:image/png;base64," not in html
+    else:
+        assert "data:image/png;base64," in html
     data = json.loads(report.to_json(RESULT, "sample"))
     assert len(data["findings"]) == 6
 

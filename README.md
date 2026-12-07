@@ -51,6 +51,9 @@ python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\
 pip install -e ".[dev]"
 python -m pcapscan analyze data/sample-capture.pcap --out reports/
 ```
+Charts need matplotlib. If it can't load (for example when Windows Application
+Control blocks NumPy's DLLs), the report is still produced without charts.
+
 Then follow **[docs/wireshark-walkthrough.md](docs/wireshark-walkthrough.md)**
 to confirm each finding in Wireshark.
 
