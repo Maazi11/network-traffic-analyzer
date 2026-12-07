@@ -120,7 +120,5 @@ in Python · data visualisation · test-driven validation.
 - MITRE ATT&CK T1071 / T1048 / T1046
 - Project idea inspired by "Cybersecurity projects that will actually get you hired" (unixguycyber) and resources in [awesome-cyber-security](https://github.com/okhosting/awesome-cyber-security). No code copied.
 
-Parts of this project were developed with AI assistance.
-
 ## License
 MIT
