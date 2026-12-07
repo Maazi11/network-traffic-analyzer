@@ -1,0 +1,14 @@
+sample-capture.pcap: 2691 packets, 2.41 MB, 17 hosts, 39.7 min
+  [HIGH  ] NET-BEACON           10.0.1.31 -> 198.51.100.200: 25 connections to 198.51.100.200:80 every 59.9s (jitter CV 0.03); requests 198.51.100.200/gate.php?id=WS-FIN-07&s=0, 198.51.100.200/gate.php?id=WS-FIN-07&s=1
+           wireshark: ip.src==10.0.1.31 && ip.dst==198.51.100.200 && tcp.flags.syn==1 && tcp.flags.ack==0
+  [HIGH  ] NET-CLEARTEXT-FTP    10.0.1.45 -> 10.0.2.20: FTP login for user 'backup_svc' from 10.0.1.45 to 10.0.2.20 (password visible on the wire, not shown here)
+           wireshark: ftp.request.command == "PASS" && ip.dst==10.0.2.20
+  [HIGH  ] NET-CLEARTEXT-HTTP   10.0.1.46 -> 10.0.2.30: Basic auth for user 'admin' from 10.0.1.46 to 10.0.2.30:80 (base64, trivially decoded; password not shown)
+           wireshark: http.authorization && ip.dst==10.0.2.30
+  [HIGH  ] NET-DNSTUNNEL        10.0.1.31 -> exfil-tunnel.example: 40 unique high-entropy subdomains of exfil-tunnel.example (avg label 55 chars, entropy 3.78); types {'TXT': 40}; ~2310 bytes encoded
+           wireshark: dns.qry.name contains "exfil-tunnel.example" && ip.src==10.0.1.31
+  [HIGH  ] NET-EXFIL            10.0.1.31 -> 203.0.113.80: 10.0.1.31 sent 1.20 MB to 203.0.113.80 and received 3.0 kB (ratio 401:1)
+           wireshark: ip.src==10.0.1.31 && ip.dst==203.0.113.80
+  [MEDIUM] NET-SCAN             203.0.113.50 -> 10.0.2.10: 203.0.113.50 sent SYNs to 123 ports on 10.0.2.10 in 18s; open: [22, 80, 443]
+           wireshark: ip.src==203.0.113.50 && ip.dst==10.0.2.10 && tcp.flags.syn==1 && tcp.flags.ack==0
+Reports written to examples/sample-report/

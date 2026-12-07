@@ -1,0 +1,1628 @@
+{
+  "source": "sample-capture.pcap",
+  "tool_version": "0.1.0",
+  "summary": {
+    "packets": 2691,
+    "bytes": 2406118,
+    "start": 1796288405.554961,
+    "end": 1796290786.849766,
+    "duration_s": 2381.3,
+    "hosts": 17,
+    "top_talkers": [
+      {
+        "ip": "10.0.1.31",
+        "bytes": 1281100
+      },
+      {
+        "ip": "192.0.2.11",
+        "bytes": 349356
+      },
+      {
+        "ip": "192.0.2.10",
+        "bytes": 279808
+      },
+      {
+        "ip": "10.0.2.5",
+        "bytes": 251016
+      },
+      {
+        "ip": "192.0.2.12",
+        "bytes": 182017
+      },
+      {
+        "ip": "10.0.1.33",
+        "bytes": 23148
+      },
+      {
+        "ip": "10.0.1.32",
+        "bytes": 14239
+      },
+      {
+        "ip": "203.0.113.50",
+        "bytes": 6804
+      }
+    ],
+    "top_conversations": [
+      {
+        "a": "10.0.1.31",
+        "b": "203.0.113.80",
+        "bytes": 1253926
+      },
+      {
+        "a": "10.0.1.33",
+        "b": "10.0.2.5",
+        "bytes": 257856
+      },
+      {
+        "a": "10.0.1.31",
+        "b": "192.0.2.10",
+        "bytes": 143435
+      },
+      {
+        "a": "10.0.1.32",
+        "b": "192.0.2.11",
+        "bytes": 139103
+      },
+      {
+        "a": "10.0.1.33",
+        "b": "192.0.2.11",
+        "bytes": 135059
+      },
+      {
+        "a": "10.0.1.33",
+        "b": "192.0.2.10",
+        "bytes": 94905
+      },
+      {
+        "a": "10.0.1.31",
+        "b": "192.0.2.11",
+        "bytes": 89824
+      },
+      {
+        "a": "10.0.1.33",
+        "b": "192.0.2.12",
+        "bytes": 88684
+      }
+    ],
+    "protocols": {
+      "TLS/HTTPS": 1763,
+      "SMB": 264,
+      "TCP": 240,
+      "HTTP": 211,
+      "DNS": 180,
+      "NTP": 20,
+      "FTP": 10,
+      "SSH": 3
+    },
+    "top_ports": {
+      "tcp/443": 1763,
+      "tcp/445": 264,
+      "tcp/80": 211,
+      "udp/53": 180,
+      "udp/123": 20,
+      "tcp/21": 10,
+      "tcp/22": 3,
+      "tcp/910": 2,
+      "tcp/842": 2,
+      "tcp/931": 2
+    }
+  },
+  "findings": [
+    {
+      "id": "NET-BEACON",
+      "title": "Periodic beaconing to external host (possible C2)",
+      "severity": "high",
+      "mitre": [
+        "T1071.001"
+      ],
+      "src": "10.0.1.31",
+      "dst": "198.51.100.200",
+      "summary": "25 connections to 198.51.100.200:80 every 59.9s (jitter CV 0.03); requests 198.51.100.200/gate.php?id=WS-FIN-07&s=0, 198.51.100.200/gate.php?id=WS-FIN-07&s=1",
+      "wireshark": "ip.src==10.0.1.31 && ip.dst==198.51.100.200 && tcp.flags.syn==1 && tcp.flags.ack==0",
+      "evidence": {
+        "connections": 25,
+        "mean_interval_s": 59.85,
+        "cv": 0.029,
+        "intervals": [
+          58.68,
+          61.25,
+          57.75,
+          59.89,
+          61.87,
+          58.31,
+          57.45,
+          60.5,
+          59.29,
+          58.28,
+          62.94,
+          58.45,
+          61.68,
+          62.38,
+          61.42,
+          60.75,
+          59.16,
+          58.97,
+          61.43,
+          58.38,
+          60.46,
+          57.72,
+          57.11,
+          62.31
+        ],
+        "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)",
+        "uris": {
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=0": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=1": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=2": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=3": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=4": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=5": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=6": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=7": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=8": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=9": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=10": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=11": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=12": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=13": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=14": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=15": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=16": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=17": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=18": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=19": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=20": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=21": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=22": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=23": 1,
+          "198.51.100.200/gate.php?id=WS-FIN-07&s=24": 1
+        }
+      },
+      "first_seen": 1796289120.0
+    },
+    {
+      "id": "NET-CLEARTEXT-FTP",
+      "title": "Credentials sent in cleartext (FTP)",
+      "severity": "high",
+      "mitre": [
+        "T1040",
+        "T1552"
+      ],
+      "src": "10.0.1.45",
+      "dst": "10.0.2.20",
+      "summary": "FTP login for user 'backup_svc' from 10.0.1.45 to 10.0.2.20 (password visible on the wire, not shown here)",
+      "wireshark": "ftp.request.command == \"PASS\" && ip.dst==10.0.2.20",
+      "evidence": {
+        "user": "backup_svc",
+        "protocol": "FTP"
+      },
+      "first_seen": 1796289300.064
+    },
+    {
+      "id": "NET-CLEARTEXT-HTTP",
+      "title": "HTTP Basic authentication over plain HTTP",
+      "severity": "high",
+      "mitre": [
+        "T1040",
+        "T1552"
+      ],
+      "src": "10.0.1.46",
+      "dst": "10.0.2.30",
+      "summary": "Basic auth for user 'admin' from 10.0.1.46 to 10.0.2.30:80 (base64, trivially decoded; password not shown)",
+      "wireshark": "http.authorization && ip.dst==10.0.2.30",
+      "evidence": {
+        "user": "admin",
+        "protocol": "HTTP"
+      },
+      "first_seen": 1796289500.06
+    },
+    {
+      "id": "NET-DNSTUNNEL",
+      "title": "DNS tunnelling / exfiltration over DNS",
+      "severity": "high",
+      "mitre": [
+        "T1071.004",
+        "T1048.003"
+      ],
+      "src": "10.0.1.31",
+      "dst": "exfil-tunnel.example",
+      "summary": "40 unique high-entropy subdomains of exfil-tunnel.example (avg label 55 chars, entropy 3.78); types {'TXT': 40}; ~2310 bytes encoded",
+      "wireshark": "dns.qry.name contains \"exfil-tunnel.example\" && ip.src==10.0.1.31",
+      "evidence": {
+        "unique_subdomains": 40,
+        "avg_label_len": 55,
+        "avg_entropy": 3.78,
+        "sample": [
+          "0921a2babb12a622271a8098f0ec5573cb9815a779f2608aed7442ca.21",
+          "1721cc48cfc182422f5c2a6d2922ff34346de0ac8882734f804fe6ff.19",
+          "20222d951de5f4dc2d9c28c56eb06b7f9c390098d16c0950f9fe7763.16"
+        ]
+      },
+      "first_seen": 1796289900.0
+    },
+    {
+      "id": "NET-EXFIL",
+      "title": "Large outbound transfer to external host",
+      "severity": "high",
+      "mitre": [
+        "T1041",
+        "T1048"
+      ],
+      "src": "10.0.1.31",
+      "dst": "203.0.113.80",
+      "summary": "10.0.1.31 sent 1.20 MB to 203.0.113.80 and received 3.0 kB (ratio 401:1)",
+      "wireshark": "ip.src==10.0.1.31 && ip.dst==203.0.113.80",
+      "evidence": {
+        "bytes_out": 1204000,
+        "bytes_in": 3000,
+        "ratio": 401.3
+      },
+      "first_seen": 1796290500.0
+    },
+    {
+      "id": "NET-SCAN",
+      "title": "TCP SYN port scan",
+      "severity": "medium",
+      "mitre": [
+        "T1046"
+      ],
+      "src": "203.0.113.50",
+      "dst": "10.0.2.10",
+      "summary": "203.0.113.50 sent SYNs to 123 ports on 10.0.2.10 in 18s; open: [22, 80, 443]",
+      "wireshark": "ip.src==203.0.113.50 && ip.dst==10.0.2.10 && tcp.flags.syn==1 && tcp.flags.ack==0",
+      "evidence": {
+        "ports_probed": 123,
+        "open_ports": [
+          22,
+          80,
+          443
+        ]
+      },
+      "first_seen": 1796288700.0
+    }
+  ],
+  "dns_queries": [
+    {
+      "ts": 1796288407.954385,
+      "client": "10.0.1.33",
+      "name": "outlook.office365.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288428.951344,
+      "client": "10.0.1.32",
+      "name": "intranet.northwindtraders.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288429.926112,
+      "client": "10.0.1.32",
+      "name": "www.bbc.co.uk",
+      "type": "A"
+    },
+    {
+      "ts": 1796288436.830682,
+      "client": "10.0.1.31",
+      "name": "update.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288459.602567,
+      "client": "10.0.1.45",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796288482.672136,
+      "client": "10.0.1.32",
+      "name": "update.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288489.98958,
+      "client": "10.0.1.32",
+      "name": "outlook.office365.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288494.097417,
+      "client": "10.0.1.45",
+      "name": "fonts.googleapis.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288501.277347,
+      "client": "10.0.1.33",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796288503.693656,
+      "client": "10.0.1.32",
+      "name": "outlook.office365.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288519.014352,
+      "client": "10.0.1.45",
+      "name": "intranet.northwindtraders.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288541.490606,
+      "client": "10.0.1.45",
+      "name": "intranet.northwindtraders.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288545.606626,
+      "client": "10.0.1.31",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796288569.734757,
+      "client": "10.0.1.31",
+      "name": "www.bbc.co.uk",
+      "type": "A"
+    },
+    {
+      "ts": 1796288575.489841,
+      "client": "10.0.1.45",
+      "name": "outlook.office365.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288593.291501,
+      "client": "10.0.1.33",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796288604.220087,
+      "client": "10.0.1.32",
+      "name": "fonts.googleapis.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288614.709299,
+      "client": "10.0.1.33",
+      "name": "intranet.northwindtraders.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288617.711232,
+      "client": "10.0.1.32",
+      "name": "outlook.office365.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288618.044071,
+      "client": "10.0.1.31",
+      "name": "intranet.northwindtraders.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288633.833382,
+      "client": "10.0.1.33",
+      "name": "www.contoso.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288647.33371,
+      "client": "10.0.1.32",
+      "name": "update.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288676.848439,
+      "client": "10.0.1.31",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796288718.252175,
+      "client": "10.0.1.33",
+      "name": "www.bbc.co.uk",
+      "type": "A"
+    },
+    {
+      "ts": 1796288739.741531,
+      "client": "10.0.1.32",
+      "name": "outlook.office365.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288758.483074,
+      "client": "10.0.1.45",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796288762.210174,
+      "client": "10.0.1.32",
+      "name": "update.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288774.189822,
+      "client": "10.0.1.33",
+      "name": "www.contoso.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288791.791649,
+      "client": "10.0.1.45",
+      "name": "teams.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288799.279078,
+      "client": "10.0.1.31",
+      "name": "www.bbc.co.uk",
+      "type": "A"
+    },
+    {
+      "ts": 1796288839.09893,
+      "client": "10.0.1.33",
+      "name": "outlook.office365.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288844.844869,
+      "client": "10.0.1.45",
+      "name": "www.contoso.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288857.46289,
+      "client": "10.0.1.31",
+      "name": "intranet.northwindtraders.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288892.516016,
+      "client": "10.0.1.31",
+      "name": "fonts.googleapis.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288963.485492,
+      "client": "10.0.1.33",
+      "name": "update.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796288989.630847,
+      "client": "10.0.1.45",
+      "name": "teams.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289004.403547,
+      "client": "10.0.1.31",
+      "name": "update.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289007.45881,
+      "client": "10.0.1.32",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796289022.475509,
+      "client": "10.0.1.33",
+      "name": "intranet.northwindtraders.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289028.548701,
+      "client": "10.0.1.32",
+      "name": "www.bbc.co.uk",
+      "type": "A"
+    },
+    {
+      "ts": 1796289034.682391,
+      "client": "10.0.1.31",
+      "name": "www.contoso.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289037.354254,
+      "client": "10.0.1.31",
+      "name": "intranet.northwindtraders.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289049.253679,
+      "client": "10.0.1.32",
+      "name": "www.bbc.co.uk",
+      "type": "A"
+    },
+    {
+      "ts": 1796289069.429293,
+      "client": "10.0.1.45",
+      "name": "update.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289076.633734,
+      "client": "10.0.1.33",
+      "name": "fonts.googleapis.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289082.023788,
+      "client": "10.0.1.32",
+      "name": "intranet.northwindtraders.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289091.050636,
+      "client": "10.0.1.45",
+      "name": "teams.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289095.013311,
+      "client": "10.0.1.31",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796289148.019188,
+      "client": "10.0.1.32",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796289182.357162,
+      "client": "10.0.1.31",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796289195.594934,
+      "client": "10.0.1.45",
+      "name": "outlook.office365.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289210.569952,
+      "client": "10.0.1.32",
+      "name": "www.contoso.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289211.151246,
+      "client": "10.0.1.31",
+      "name": "www.contoso.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289216.128765,
+      "client": "10.0.1.31",
+      "name": "www.contoso.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289253.670808,
+      "client": "10.0.1.32",
+      "name": "fonts.googleapis.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289255.875504,
+      "client": "10.0.1.32",
+      "name": "fonts.googleapis.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289273.939245,
+      "client": "10.0.1.33",
+      "name": "fonts.googleapis.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289302.654749,
+      "client": "10.0.1.33",
+      "name": "fonts.googleapis.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289303.883836,
+      "client": "10.0.1.31",
+      "name": "www.contoso.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289328.436033,
+      "client": "10.0.1.33",
+      "name": "update.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289354.954428,
+      "client": "10.0.1.32",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796289357.549198,
+      "client": "10.0.1.45",
+      "name": "teams.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289373.006391,
+      "client": "10.0.1.45",
+      "name": "teams.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289405.933705,
+      "client": "10.0.1.33",
+      "name": "www.bbc.co.uk",
+      "type": "A"
+    },
+    {
+      "ts": 1796289441.142648,
+      "client": "10.0.1.32",
+      "name": "update.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289461.083412,
+      "client": "10.0.1.45",
+      "name": "update.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289473.346427,
+      "client": "10.0.1.33",
+      "name": "fonts.googleapis.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289485.629901,
+      "client": "10.0.1.33",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796289515.190848,
+      "client": "10.0.1.33",
+      "name": "outlook.office365.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289561.203175,
+      "client": "10.0.1.45",
+      "name": "outlook.office365.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289585.477069,
+      "client": "10.0.1.45",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796289591.394788,
+      "client": "10.0.1.32",
+      "name": "fonts.googleapis.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289642.332938,
+      "client": "10.0.1.32",
+      "name": "www.contoso.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289656.415805,
+      "client": "10.0.1.32",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796289674.606015,
+      "client": "10.0.1.33",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796289687.884851,
+      "client": "10.0.1.32",
+      "name": "www.contoso.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289710.175005,
+      "client": "10.0.1.45",
+      "name": "www.bbc.co.uk",
+      "type": "A"
+    },
+    {
+      "ts": 1796289778.616905,
+      "client": "10.0.1.31",
+      "name": "fonts.googleapis.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289795.533683,
+      "client": "10.0.1.31",
+      "name": "www.bbc.co.uk",
+      "type": "A"
+    },
+    {
+      "ts": 1796289805.348472,
+      "client": "10.0.1.45",
+      "name": "www.bbc.co.uk",
+      "type": "A"
+    },
+    {
+      "ts": 1796289808.321757,
+      "client": "10.0.1.45",
+      "name": "www.bbc.co.uk",
+      "type": "A"
+    },
+    {
+      "ts": 1796289837.068192,
+      "client": "10.0.1.33",
+      "name": "www.contoso.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289839.292654,
+      "client": "10.0.1.31",
+      "name": "www.bbc.co.uk",
+      "type": "A"
+    },
+    {
+      "ts": 1796289860.531133,
+      "client": "10.0.1.32",
+      "name": "intranet.northwindtraders.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289867.776009,
+      "client": "10.0.1.32",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796289870.066922,
+      "client": "10.0.1.33",
+      "name": "update.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289871.747735,
+      "client": "10.0.1.32",
+      "name": "update.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289900.0,
+      "client": "10.0.1.31",
+      "name": "ddbc04cb1058f374e01cf6c82a6e284788163c0b10adb080b1d1d54b.0.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289902.5,
+      "client": "10.0.1.31",
+      "name": "907513b3e036eeb6971bbd27da9eb51f2a2050774ddc34f473483329.1.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289902.943501,
+      "client": "10.0.1.31",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796289905.0,
+      "client": "10.0.1.31",
+      "name": "6050838e90cddacba69327dc0e170223f94a363de14e4710d310432d.2.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289907.5,
+      "client": "10.0.1.31",
+      "name": "422e1c15d6b9606de0e448ae1e82c4c5235ae1f4655e8ccec271da0f.3.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289910.0,
+      "client": "10.0.1.31",
+      "name": "3764f02c1f5e8668fbdcc75f86288be39ca9421cbb8b07d2df4832f5.4.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289911.207704,
+      "client": "10.0.1.33",
+      "name": "intranet.northwindtraders.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289912.5,
+      "client": "10.0.1.31",
+      "name": "778c8a11bac4d2e3edc947cc43fad1383e8987f1783a711f37e8adff.5.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289913.502198,
+      "client": "10.0.1.32",
+      "name": "www.contoso.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796289915.0,
+      "client": "10.0.1.31",
+      "name": "bf96436b00670afd11cedbfeff09e779e5e57e28ab5db07f08b0821b.6.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289917.5,
+      "client": "10.0.1.31",
+      "name": "e42d860be8d67a3a8101264bbe53b82adbf681553355f349aa5d803e.7.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289920.0,
+      "client": "10.0.1.31",
+      "name": "c0c664a9aafd35bab368f2f75d57edf7429b66fa7cce775f0c31dbe5.8.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289922.5,
+      "client": "10.0.1.31",
+      "name": "bbc026583fd12c0a5191e7a4fc6254dbc4286be4276199b8c0f91555.9.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289925.0,
+      "client": "10.0.1.31",
+      "name": "2e9fe27742a6ac935b2852c992ae3e1d8e8cddd4f4e869061ee23b91.10.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289927.5,
+      "client": "10.0.1.31",
+      "name": "e8be488cc801318ca62ab2a436003d550e4a5c5e02d069c753d8c904.11.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289930.0,
+      "client": "10.0.1.31",
+      "name": "3fcdfcfe3c2a910a4033acd087afacf1db79a90150713a2af0bd96d6.12.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289932.5,
+      "client": "10.0.1.31",
+      "name": "e030c0aa7656e737143cae67424bfcba353b37904bfafc8efd2bedeb.13.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289935.0,
+      "client": "10.0.1.31",
+      "name": "fc1780820a91954f0ad6042d93170a22774fa002a6b66ae3a37ceebb.14.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289937.5,
+      "client": "10.0.1.31",
+      "name": "c55d504d56a0a15a9623f52d3203bbd09f388dc5cb7919d1fb789855.15.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289940.0,
+      "client": "10.0.1.31",
+      "name": "20222d951de5f4dc2d9c28c56eb06b7f9c390098d16c0950f9fe7763.16.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289942.5,
+      "client": "10.0.1.31",
+      "name": "9d86269ea809d1963a57feb070ed1f12ab9376b8be03adfdb07e2822.17.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289945.0,
+      "client": "10.0.1.31",
+      "name": "2e3652f02e49df4d902eb60d172e6f633960072816aaa4c0a6169d64.18.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289947.5,
+      "client": "10.0.1.31",
+      "name": "1721cc48cfc182422f5c2a6d2922ff34346de0ac8882734f804fe6ff.19.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289950.0,
+      "client": "10.0.1.31",
+      "name": "2128d78499baf0bc6d9497a606fed0cea136eb4543443e00b0424ff8.20.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289952.5,
+      "client": "10.0.1.31",
+      "name": "0921a2babb12a622271a8098f0ec5573cb9815a779f2608aed7442ca.21.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289955.0,
+      "client": "10.0.1.31",
+      "name": "f4c7e0a1dd3eb6e3276ce007b176d8c820c35ac806b7336b603c7c15.22.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289957.5,
+      "client": "10.0.1.31",
+      "name": "b2cefccd421b26ac7898f33196aabb3ab31b364bb4f697775034946d.23.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289960.0,
+      "client": "10.0.1.31",
+      "name": "d3d6a08245d138a14166cebcd46ddff6237eadb02cfaf0f0f72dfd55.24.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289962.5,
+      "client": "10.0.1.31",
+      "name": "587d52a240c2b927389e9c990860d95ef4ba5629e78a4af185dfcdec.25.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289965.0,
+      "client": "10.0.1.31",
+      "name": "e7d5e58d49e9d4a9f5e1917da06cdf401ed4a7d04529e12689c6be4b.26.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289967.5,
+      "client": "10.0.1.31",
+      "name": "63e905745726d6f8e096ce6332d4ab8c975295823f84436c88cde034.27.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289970.0,
+      "client": "10.0.1.31",
+      "name": "2330180a67373ee353a88f8109cf140ee80c0319f2d974e3d65a704b.28.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289972.5,
+      "client": "10.0.1.31",
+      "name": "a54fa2965f0ac9a58bf46c370bb61e58e60b0c83a57b372c6c4988d1.29.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289975.0,
+      "client": "10.0.1.31",
+      "name": "2e2fc0c2ccbbc50e5038ffd0a16fa5d874dee64ca3249394cd86f396.30.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289977.5,
+      "client": "10.0.1.31",
+      "name": "d8f72d04afdd71fbcc0264ad77e367fe370761cefa59667a433f7506.31.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289980.0,
+      "client": "10.0.1.31",
+      "name": "ee7b2c3876e7bfdbabc041489dc9c99d1ecca76b9b21c58c45b685df.32.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289982.5,
+      "client": "10.0.1.31",
+      "name": "5f65f229dc52230e047b9b53976eac8af02cff348fa895e9bcb93d3d.33.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289985.0,
+      "client": "10.0.1.31",
+      "name": "42977c5cb6f0495f5cb820942f5068ba9551ab6a7e2d65476f1c97d7.34.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289987.5,
+      "client": "10.0.1.31",
+      "name": "b0fd9ad74c74ad89ba485f6dc57ca839bcee426925dc5cd1a1d30ff7.35.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289990.0,
+      "client": "10.0.1.31",
+      "name": "3e28faab0382ced9051fc7e4d36d2ca7707d1805f0dc1ab3d7d6119c.36.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289992.5,
+      "client": "10.0.1.31",
+      "name": "6d43a8aa24b2976c30254dced90509f5a461a7ec868ed4e03848afac.37.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289995.0,
+      "client": "10.0.1.31",
+      "name": "9cebaa689c2e0f1fdea652b9f2d928a807461de0ea1d47e4baa53b99.38.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796289997.5,
+      "client": "10.0.1.31",
+      "name": "5196a6a837acbeed.39.exfil-tunnel.example",
+      "type": "TXT"
+    },
+    {
+      "ts": 1796290056.162206,
+      "client": "10.0.1.32",
+      "name": "www.bbc.co.uk",
+      "type": "A"
+    },
+    {
+      "ts": 1796290061.244414,
+      "client": "10.0.1.31",
+      "name": "www.bbc.co.uk",
+      "type": "A"
+    },
+    {
+      "ts": 1796290068.708879,
+      "client": "10.0.1.33",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796290070.872286,
+      "client": "10.0.1.31",
+      "name": "fonts.googleapis.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290078.122917,
+      "client": "10.0.1.32",
+      "name": "www.bbc.co.uk",
+      "type": "A"
+    },
+    {
+      "ts": 1796290088.008893,
+      "client": "10.0.1.31",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796290119.906707,
+      "client": "10.0.1.33",
+      "name": "fonts.googleapis.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290176.842939,
+      "client": "10.0.1.33",
+      "name": "intranet.northwindtraders.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290184.046506,
+      "client": "10.0.1.45",
+      "name": "intranet.northwindtraders.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290189.746983,
+      "client": "10.0.1.31",
+      "name": "outlook.office365.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290192.037021,
+      "client": "10.0.1.32",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796290213.863715,
+      "client": "10.0.1.33",
+      "name": "www.bbc.co.uk",
+      "type": "A"
+    },
+    {
+      "ts": 1796290217.138231,
+      "client": "10.0.1.32",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796290223.983542,
+      "client": "10.0.1.31",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796290234.34723,
+      "client": "10.0.1.45",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796290240.728254,
+      "client": "10.0.1.33",
+      "name": "update.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290296.273928,
+      "client": "10.0.1.31",
+      "name": "update.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290306.510756,
+      "client": "10.0.1.32",
+      "name": "update.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290318.456828,
+      "client": "10.0.1.31",
+      "name": "outlook.office365.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290321.976565,
+      "client": "10.0.1.31",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796290323.90862,
+      "client": "10.0.1.31",
+      "name": "update.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290363.999064,
+      "client": "10.0.1.32",
+      "name": "update.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290366.271611,
+      "client": "10.0.1.32",
+      "name": "www.bbc.co.uk",
+      "type": "A"
+    },
+    {
+      "ts": 1796290371.058301,
+      "client": "10.0.1.31",
+      "name": "www.contoso.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290379.657129,
+      "client": "10.0.1.31",
+      "name": "teams.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290385.135238,
+      "client": "10.0.1.45",
+      "name": "intranet.northwindtraders.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290415.922673,
+      "client": "10.0.1.31",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796290415.99948,
+      "client": "10.0.1.32",
+      "name": "outlook.office365.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290498.397706,
+      "client": "10.0.1.31",
+      "name": "intranet.northwindtraders.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290519.746755,
+      "client": "10.0.1.31",
+      "name": "update.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290533.62641,
+      "client": "10.0.1.45",
+      "name": "fonts.googleapis.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290548.684509,
+      "client": "10.0.1.45",
+      "name": "www.contoso.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290558.879224,
+      "client": "10.0.1.45",
+      "name": "teams.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290582.078075,
+      "client": "10.0.1.45",
+      "name": "outlook.office365.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290583.46513,
+      "client": "10.0.1.31",
+      "name": "update.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290583.730367,
+      "client": "10.0.1.32",
+      "name": "www.contoso.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290584.040935,
+      "client": "10.0.1.31",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796290654.811181,
+      "client": "10.0.1.32",
+      "name": "fonts.googleapis.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290657.55656,
+      "client": "10.0.1.31",
+      "name": "outlook.office365.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290674.876865,
+      "client": "10.0.1.33",
+      "name": "www.contoso.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290687.435021,
+      "client": "10.0.1.33",
+      "name": "www.contoso.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290693.123257,
+      "client": "10.0.1.33",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796290757.857297,
+      "client": "10.0.1.32",
+      "name": "intranet.northwindtraders.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290764.199786,
+      "client": "10.0.1.31",
+      "name": "outlook.office365.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290767.520994,
+      "client": "10.0.1.45",
+      "name": "teams.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290774.651361,
+      "client": "10.0.1.45",
+      "name": "intranet.northwindtraders.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290775.691491,
+      "client": "10.0.1.32",
+      "name": "intranet.northwindtraders.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290783.469656,
+      "client": "10.0.1.32",
+      "name": "www.tu-ilmenau.de",
+      "type": "A"
+    },
+    {
+      "ts": 1796290785.77427,
+      "client": "10.0.1.45",
+      "name": "teams.microsoft.com",
+      "type": "A"
+    },
+    {
+      "ts": 1796290786.334137,
+      "client": "10.0.1.33",
+      "name": "www.bbc.co.uk",
+      "type": "A"
+    }
+  ],
+  "http_requests": [
+    {
+      "ts": 1796289120.06,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=0",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796289178.736179,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=1",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796289239.990361,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=2",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796289297.745221,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=3",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796289357.63499,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=4",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796289419.508481,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=5",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796289477.820345,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=6",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796289500.06,
+      "client": "10.0.1.46",
+      "server": "10.0.2.30",
+      "port": 80,
+      "method": "GET",
+      "uri": "/admin/",
+      "host": "printer-mgmt.corp.local",
+      "user_agent": ""
+    },
+    {
+      "ts": 1796289535.270727,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=7",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796289595.768517,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=8",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796289655.061512,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=9",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796289713.336549,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=10",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796289776.280061,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=11",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796289834.729829,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=12",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796289896.404933,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=13",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796289958.782221,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=14",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796290020.206167,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=15",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796290080.959707,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=16",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796290140.121148,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=17",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796290199.094255,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=18",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796290260.528429,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=19",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796290318.908091,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=20",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796290379.365082,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=21",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796290437.082809,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=22",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796290494.190648,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=23",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    },
+    {
+      "ts": 1796290556.501711,
+      "client": "10.0.1.31",
+      "server": "198.51.100.200",
+      "port": 80,
+      "method": "GET",
+      "uri": "/gate.php?id=WS-FIN-07&s=24",
+      "host": "198.51.100.200",
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1)"
+    }
+  ]
+}
