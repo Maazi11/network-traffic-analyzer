@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Traffic Analysis – {{ source }}</title>
+<style>
+:root{--bg:#0f1720;--panel:#16212d;--line:#253445;--text:#e6edf3;--muted:#8b9bb0;--high:#d62828;--medium:#f77f00;--low:#8d99ae}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:28px 24px 64px}h1{margin:0 0 4px;font-size:25px}h2{font-size:17px;margin:0 0 10px}.muted{color:var(--muted);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0}.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile .v{font-size:24px;font-weight:600}.tile .k{font-size:12px;color:var(--muted);text-transform:uppercase}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:11.5px;text-transform:uppercase}code{background:#0b1118;padding:1px 5px;border-radius:4px;word-break:break-all;font-size:12px}
+.sev{display:inline-block;padding:2px 9px;border-radius:10px;font-weight:700;font-size:11px;text-transform:uppercase;color:#111}.high{background:var(--high);color:#fff}.medium{background:var(--medium)}.low{background:var(--low)}
+img{width:100%;background:#fff;border-radius:8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+</style></head><body><main>
+<h1>Network Traffic Analysis</h1>
+<div class="muted">{{ source }} · network-traffic-analyzer v{{ version }} · times UTC</div>
+<div class="tiles">
+  <div class="tile"><div class="k">Packets</div><div class="v">{{ s.packets }}</div></div>
+  <div class="tile"><div class="k">Data</div><div class="v">{{ '%.2f'|format(s.bytes/1e6) }} MB</div></div>
+  <div class="tile"><div class="k">Hosts</div><div class="v">{{ s.hosts }}</div></div>
+  <div class="tile"><div class="k">Duration</div><div class="v">{{ (s.duration_s/60)|round(1) }} min</div></div>
+  <div class="tile"><div class="k">Findings</div><div class="v">{{ findings|length }}</div></div>
+</div>
+{% if charts.timeline %}<div class="card"><img alt="traffic timeline" src="data:image/png;base64,{{ charts.timeline }}"></div>{% endif %}
+
+<div class="card"><h2>Findings</h2>
+<table><thead><tr><th>Severity</th><th>First seen</th><th>Finding</th><th>Source → Destination</th><th>Details</th><th>ATT&amp;CK</th><th>Wireshark display filter</th></tr></thead><tbody>
+{% for f in findings %}<tr><td><span class="sev {{ f.severity }}">{{ f.severity }}</span></td><td>{{ utc(f.first_seen)[11:] }}</td><td>{{ f.title }}</td><td><code>{{ f.src }}</code> → <code>{{ f.dst }}</code></td><td>{{ f.summary }}</td>
+<td>{% for t in f.mitre %}{{ t }}<div class="muted">{{ mitre.get(t, '') }}</div>{% endfor %}</td><td><code>{{ f.wireshark }}</code></td></tr>
+{% else %}<tr><td colspan="7" class="muted">No findings.</td></tr>{% endfor %}</tbody></table></div>
+
+{% if charts.beacon %}<div class="card"><img alt="beacon intervals" src="data:image/png;base64,{{ charts.beacon }}"></div>{% endif %}
+
+<div class="grid">
+<div class="card"><h2>Top talkers (bytes sent)</h2><table><thead><tr><th>Host</th><th>Bytes</th></tr></thead><tbody>
+{% for t in s.top_talkers %}<tr><td><code>{{ t.ip }}</code></td><td>{{ '{:,}'.format(t.bytes) }}</td></tr>{% endfor %}</tbody></table></div>
+<div class="card"><h2>Protocols</h2><table><thead><tr><th>Protocol</th><th>Packets</th></tr></thead><tbody>
+{% for k, v in s.protocols.items() %}<tr><td>{{ k }}</td><td>{{ v }}</td></tr>{% endfor %}</tbody></table></div>
+<div class="card"><h2>DNS: most queried domains</h2><table><thead><tr><th>Domain</th><th>Queries</th></tr></thead><tbody>
+{% for d, n in dns_top %}<tr><td><code>{{ d }}</code></td><td>{{ n }}</td></tr>{% endfor %}</tbody></table></div>
+<div class="card"><h2>HTTP requests (first 15)</h2><table><thead><tr><th>Time</th><th>Client</th><th>Request</th></tr></thead><tbody>
+{% for r in http %}<tr><td>{{ utc(r.ts)[11:] }}</td><td><code>{{ r.client }}</code></td><td><code>{{ r.method }} {{ r.host }}{{ r.uri }}</code></td></tr>{% endfor %}</tbody></table></div>
+</div>
+<p class="muted">Credentials seen on the wire are reported by username only. Sample capture is synthetic (RFC 5737 addresses).</p>
+</main></body></html>
